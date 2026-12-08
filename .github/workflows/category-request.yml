@@ -1,0 +1,31 @@
+name: category-request
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  queue:
+    # only the repo owner's issues whose title starts with "קטגוריה:"
+    if: startsWith(github.event.issue.title, 'קטגוריה:') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Queue the category
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+          NUM: ${{ github.event.issue.number }}
+        run: python3 scripts/queue_category.py
+      - name: Commit
+        run: |
+          git config user.name "hamadaf-bot"
+          git config user.email "hamadaf-bot@users.noreply.github.com"
+          git add data/categories.json
+          git diff --cached --quiet || git commit -m "Queue category #${{ github.event.issue.number }}"
+          git push
+      - name: Close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }} --comment "נכנס לתור. הריצה האוטומטית הבאה (עד 3 שעות) תבנה את הדף."
