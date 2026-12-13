@@ -1,5 +1,5 @@
 """Check data/*.json before every commit. Exit 1 with a list of problems."""
-import json, re, sys
+import json, os, re, sys
 
 TYPES = {"hook","script","edit","text","fx","thumb","format","sound","creator","ai","product","skill","music"}
 PV = {"live","ready","pending","failed"}
@@ -71,7 +71,27 @@ for c in cats:
     if c.get("status") not in ("pending", "ready"):
         errs.append(f"category {c.get('slug')}: status must be pending or ready")
 json.load(open("data/meta.json", encoding="utf-8"))
+ROLES = {"main","alt","open","behind","fx","music","captions","thumb","inspo"}
+nser = 0
+if os.path.isdir("data/series"):
+    ix = json.load(open("data/series/index.json", encoding="utf-8"))
+    for e in ix:
+        sl = e.get("slug", "")
+        path = f"data/series/{sl}.json"
+        if not re.fullmatch(r"s-[a-z0-9]{4,16}", sl) or not os.path.exists(path):
+            errs.append(f"series index: bad slug or missing file {sl}")
+            continue
+        b = json.load(open(path, encoding="utf-8"))
+        nser += 1
+        if b.get("schema") != "hamadaf.series-book/1" or b.get("slug") != sl or not b.get("name"):
+            errs.append(f"series {sl}: schema, slug or name")
+        for x in b.get("items", []) + [y for v in b.get("versions", []) for y in v.get("items", [])]:
+            if x.get("role") not in ROLES:
+                errs.append(f"series {sl}: item {x.get('id')} has bad role {x.get('role')}")
+        vs = [v.get("v") for v in b.get("versions", [])]
+        if vs != sorted(set(vs)):
+            errs.append(f"series {sl}: versions must be unique and sorted")
 if errs:
     print("\n".join(errs[:80]))
     sys.exit(1)
-print(f"ok: {len(refs)} refs, {len(cats)} categories")
+print(f"ok: {len(refs)} refs, {len(cats)} categories, {nser} series books")

@@ -1,7 +1,7 @@
 # Instructions for the scheduled run (every 3 hours)
 
 This repo is a personal reference library ("המדף") for a Hebrew-speaking video creator.
-The site (`index.html`, served by GitHub Pages) reads everything from `data/`. You never
+The site (`index.html`, served by Vercel from `main`) reads everything from `data/`. You never
 touch `index.html` in a scheduled run; you only add data.
 
 Each run does at most two jobs, in this order, then stops:
@@ -84,7 +84,8 @@ Real video (TikTok `p: "tt"`, Instagram `p: "ig"`):
 - `v`: views as vidIQ shows them (e.g. `"1.2M"`); `x`: the outlier multiple as a string (e.g. `"81"`).
 - `t`: a short Hebrew title that names the technique, not the topic. `d`: one Hebrew sentence on what you see and why it works.
 - `hook`, `tpl`, `pace`, `aud`: from vidIQ's `hook_0_3s`, `format.template`, `execution.pacing`, `audio.audio_mix`, condensed, in English.
-- `ty`: one of `hook script edit text fx thumb format sound creator ai product`.
+- `ty`: one of `hook script edit text fx thumb format sound creator ai product` (`skill` and `music` are for the sections below).
+- `pv`: `"live"` for every real video.
 - `tags`: 2–5, prefer existing ones: קצב-מהיר, סינמטי, טקסט-גדול, מוזיקה, אירוע, B-roll, טוקינג-הד, לולאה, מוצר, אנימציה,
   הסבר, הומור, רגש, סקרנות, סטוריטלינג, שורטס, תוצאה-קודם, מינימליסטי, סדרה, טרנדים, מצלמה-אחת, AI, יהדות, פודקאסט.
 - `added`: today's date.
@@ -98,6 +99,33 @@ Technique card (no video of its own):
 ```
 
 Write `take` as instructions someone could follow without seeing an example. Use `demo` only with an id that exists.
+A technique card with a `demo` gets `"pv":"live"`; without one it gets `"pv":"pending"` (see "A preview for every item").
+
+## A preview for every item
+
+No item may appear on the site as text only. Every entry in `data/refs.json` has a visual source:
+`real` (its own embed), `demo` (an existing real video that shows it), `yt` (music), or `preview`
+(a file in `previews/`). An item without one has `"pv":"pending"` and shows the "פריוויו בהכנה" badge;
+`scripts/validate.py` enforces this.
+
+- **Techniques and creators**: in a scheduled run, if a search returns a video that clearly demonstrates a
+  pending technique, add the video and set the technique's `demo` to it and `pv` to `"live"`. No extra searches for this.
+- **Skills** (`"ty":"skill"`, field `skill` = the Claude Code skill name): rendered only in an interactive
+  session, never in a scheduled run, and only when `demo/demo-clip.mp4` exists (5 seconds, 9:16, the user talking to camera):
+  1. Run the skill (`/<skill>`) on `demo/demo-clip.mp4` with its default look.
+  2. Run `/render-check` on the result: no holes in the body or hands, no cut-off text, no text over the face,
+     Hebrew right-to-left. Fix and re-render until it passes. If it can't pass, set `"pv":"failed"` and say why.
+  3. Save a 5-second, 540×960, H.264, muted, under 2 MB loop to `previews/<id>.mp4`
+     (`ffmpeg -i out.mp4 -t 5 -vf scale=540:960 -an -c:v libx264 -crf 28 -movflags +faststart previews/<id>.mp4`).
+  4. Set `"preview":"previews/<id>.mp4"` and `"pv":"ready"` on the skill, and on every technique whose `skill` points to it and has no `demo`.
+
+## Music library
+
+Entries with `"ty":"music"` (ids `mu-<youtubeId>`): `artist`, `song`, `yt` (11 chars), `url`, `tempo`, `mood[]`, `inst[]`,
+`voc`, `fits[]`, `rights` (`"protected"` unless the user says the song is free), `chorus` (second where the chorus starts),
+`bpm` (null until measured locally by `tools/local_worker.py bpm`), `pv:"live"`.
+Never download audio or video from YouTube. Original music in a song's style is made with Eleven Music from the tags only,
+never with the artist's or song's name.
 
 ## Saving
 
