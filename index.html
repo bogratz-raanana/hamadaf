@@ -26,7 +26,7 @@ h1 i{width:12px;height:12px;border-radius:50%;background:var(--rec)}
 .tabs a{text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:500;min-height:40px;display:inline-flex;align-items:center;gap:6px}
 .tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .tabs b{font-size:13px;font-weight:500;opacity:.7}
-.cartBtn{margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;border:0;background:var(--rec);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px;text-decoration:none}
+.cartBtn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--rec);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px;text-decoration:none}
 .cartBtn svg{width:20px;height:20px}
 .cartBtn b{background:#fff;color:var(--rec);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
 .bump{animation:bump .35s ease}@keyframes bump{40%{transform:scale(1.15)}}
@@ -121,6 +121,78 @@ h2{font-size:21px;margin:26px 0 12px}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 .manual{position:fixed;inset:8% 5%;z-index:30;background:var(--bg);border-radius:14px;padding:18px;display:none;flex-direction:column;gap:10px;box-shadow:0 10px 60px rgb(0 0 0/.4)}
 .manual.on{display:flex}.manual textarea{flex:1;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft)}
+/* music, previews, series */
+.med.mu{aspect-ratio:1/1;background:#111;color:#fff}
+.med.mu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.wave{position:absolute;inset-inline:14px;bottom:84px;height:54px;display:flex;align-items:center;gap:3px;z-index:1;pointer-events:none}
+.wave i{flex:1;height:var(--h);background:#fff;border-radius:3px;transform-origin:50% 50%;animation:wv calc(60s / var(--bpm)) ease-in-out infinite alternate}
+@keyframes wv{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.med.mu .post{z-index:1;pointer-events:none;background:linear-gradient(transparent 50%,rgb(0 0 0/.7))}
+.playc{position:absolute;top:50%;left:50%;transform:translate(-50%,-90%);z-index:2;border:0;border-radius:999px;background:var(--rec);color:#fff;font-weight:700;padding:10px 16px;min-height:44px;white-space:nowrap}
+.med.mu.playing .playc,.med.mu.playing .wave{display:none}
+.med.mu iframe{z-index:3}
+.med.vid video,.med.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.med.pend{aspect-ratio:4/5;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;padding:14px;background:repeating-linear-gradient(135deg,var(--c) 0 16px,color-mix(in srgb,var(--c) 82%,#000) 16px 32px);color:var(--k)}
+.med.pend.big{aspect-ratio:auto;min-height:260px}
+.med.pend svg.g{position:absolute;top:14%;inset-inline-start:-10px;width:55%;opacity:.2}
+.med.pend .pb{position:absolute;top:12px;inset-inline-start:12px;background:#111;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.med.pend .pt{font-size:21px;line-height:1.15;position:relative}.med.pend .ph{font-size:13px;opacity:.85;position:relative}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;align-self:flex-start;background:rgb(255 255 255/.92);color:#111}
+.rb{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:#ffe2df;color:#a3150b}.rb.free{background:#dcf5e6;color:#0b6b33}
+details.miss{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 16px;background:var(--soft)}
+details.miss summary{cursor:pointer;color:var(--mut)}details.miss summary b{color:var(--rec)}
+.mrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mchip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:14px;min-height:36px}
+.serBtn{margin-inline-start:auto;border:1.5px solid var(--ink);background:none;border-radius:999px;padding:8px 14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.serBtn.on{background:var(--ink);color:var(--bg)}
+dialog.dlg{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 80px rgb(0 0 0/.4)}
+dialog.dlg::backdrop{background:rgb(0 0 0/.45)}
+.dlgin{padding:20px}.dlgin h3{margin:0 0 10px;font-size:21px}.dlgin p{margin:0 0 10px}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.rl{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px}
+.rl:has(input:checked){border-color:var(--rec);background:color-mix(in srgb,var(--rec) 10%,transparent)}
+.scart{position:fixed;inset-inline-end:14px;bottom:14px;width:min(360px,calc(100vw - 28px));max-height:min(72vh,620px);z-index:12;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgb(0 0 0/.25);display:none;flex-direction:column;overflow:hidden}
+.scart.on{display:flex}
+.scart .sh{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.scart .sh small{display:block;color:var(--mut);font-size:12px}.scart .sh b{display:block;line-height:1.2}
+.scart .sh .n{margin-inline-start:auto;background:var(--rec);color:#fff;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-weight:700;font-size:14px}
+.scart .sx{border:0;background:var(--soft);border-radius:50%;width:36px;height:36px;font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px;overflow-y:auto}
+.tile{position:relative;aspect-ratio:9/16;border-radius:9px;overflow:hidden;background:var(--c);color:var(--k);cursor:pointer}
+.tile img,.tile video,.tile iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;pointer-events:none}
+.tile.ig iframe{height:calc(100% + 230px);top:-54px;min-width:200px}
+.tile .role{position:absolute;top:5px;inset-inline-start:5px;z-index:2;background:#111;color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .tn{position:absolute;inset-inline:5px;bottom:5px;z-index:2;font-size:11px;line-height:1.2;font-weight:700;text-shadow:0 1px 3px rgb(0 0 0/.6);color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile .tp{position:absolute;top:28px;inset-inline-start:5px;z-index:2;font-size:10px;background:rgb(255 255 255/.9);color:#111;border-radius:6px;padding:0 5px}
+.sfoot{border-top:1px solid var(--line);padding:10px 12px}
+.missl{margin:0;color:var(--rec);font-size:14px;font-weight:500}.okl{margin:0;color:#0b8a43;font-size:14px;font-weight:700}
+.scart.min .tiles,.scart.min .sfoot{display:none}
+.book{max-width:1100px}
+.bkh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.bkh h2{font-size:34px;line-height:1.1;margin:4px 0 8px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.facts span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px}
+.ver{font-size:13px;font-weight:700;color:var(--rec)}
+.collage{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.bsec{margin-top:30px;padding-top:6px;border-top:1px solid var(--line)}
+.bsec h3{font-size:22px;margin:14px 0 4px}.bsec>p.note{margin-top:0}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:10px}
+.bgrid .card{margin:0}.bgrid .med.tt,.bgrid .med.ig{max-height:420px}
+.bgrid .when{display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;font-size:12px;font-weight:700;padding:1px 7px;margin-bottom:4px}
+.rules li{margin:4px 0}.rules button{border:0;background:none;color:var(--mut);font-size:13px;text-decoration:underline}
+table.eps{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}table.eps th,table.eps td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+.inl{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:10px}.inl input,.inl select{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--soft);min-height:44px}
+.inl label{display:grid;gap:4px;font-size:14px}
+.serl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.serl a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.serl .collage{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:10px;pointer-events:none}
+.shoot{max-width:600px;margin:0 auto;font-size:17px}
+.shoot h2{font-size:28px;margin:0 0 4px}.shoot h3{font-size:20px;margin:26px 0 8px;display:flex;gap:8px;align-items:center}
+.shoot ul{list-style:none;margin:0;padding:0}.shoot li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.shoot li input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--rec)}
+.shoot li:has(input:checked) span{text-decoration:line-through;color:var(--mut)}
+.shoot .ex{max-width:230px;margin:10px 0}.shoot .ex .med{border-radius:12px}
+@media(max-width:760px){.bkh{grid-template-columns:1fr}.bkh h2{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.wave i,.med.pend .pb{animation:none}}
 @media(max-width:860px){.co{grid-template-columns:1fr}.receipt{position:static}}
 @media(max-width:600px){.top{position:static}h1{font-size:24px}.grid{columns:1}.three{grid-template-columns:1fr}.tabs a{padding:7px 11px}}
 </style>
@@ -130,8 +202,9 @@ h2{font-size:21px;margin:26px 0 12px}
  <div class="row1">
   <h1><i></i>המדף</h1>
   <nav class="tabs" id="tabs">
-   <a href="#foryou">בשבילך</a><a href="#all">הכל <b id="nAll"></b></a><a href="#liked">אהבתי <b id="nLiked"></b></a><a href="#cats">קטגוריות <b id="nCats"></b></a><a href="#add">+ הוספה וייבוא</a>
+   <a href="#foryou">בשבילך</a><a href="#all">הכל <b id="nAll"></b></a><a href="#liked">אהבתי <b id="nLiked"></b></a><a href="#series">סדרות <b id="nSer"></b></a><a href="#cats">קטגוריות <b id="nCats"></b></a><a href="#add">+ הוספה וייבוא</a>
   </nav>
+  <button class="serBtn" id="newSer" type="button">+ פתיחת סדרה חדשה</button>
   <a class="cartBtn" href="#checkout" id="cartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>הסל <b id="nCart">0</b></a>
  </div>
  <div class="row2">
@@ -143,6 +216,8 @@ h2{font-size:21px;margin:26px 0 12px}
 <div class="ov" id="ov"></div>
 <aside class="dr" id="dr" role="dialog" aria-label="רפרנס"></aside>
 <div class="bar" id="bar"><div><span id="barN"></span><a class="btn pri" href="#checkout">לקופה ←</a></div></div>
+<aside class="scart" id="scart" aria-label="עגלת הסדרה"></aside>
+<dialog class="dlg" id="dlg"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <div class="manual" id="manual"><b>ההעתקה נחסמה — סמן הכל והעתק ידנית (Ctrl+C)</b><textarea id="manualT" readonly></textarea><button class="btn ink" id="manualX">סגור</button></div>
 <script>
@@ -151,9 +226,12 @@ const TYPES={
  hook:{n:"הוק",c:"#ff4632",k:"#fff"},script:{n:"מבנה תסריט",c:"#2b4bff",k:"#fff"},edit:{n:"סגנון עריכה",c:"#141414",k:"#fff"},
  text:{n:"טקסט וכתוביות",c:"#c8f53a",k:"#111"},fx:{n:"אפקט ותנועה",c:"#b9a6ff",k:"#111"},thumb:{n:"תמונת שער",c:"#ff9f1c",k:"#111"},
  format:{n:"פורמט",c:"#00a88f",k:"#fff"},sound:{n:"סאונד",c:"#ff8fc7",k:"#111"},creator:{n:"יוצר ללמוד ממנו",c:"#e9e4d8",k:"#111"},
- ai:{n:"וידאו AI",c:"#6c2bd9",k:"#fff"},product:{n:"מוצר ומודעה",c:"#ffd84a",k:"#111"}
+ ai:{n:"וידאו AI",c:"#6c2bd9",k:"#fff"},product:{n:"מוצר ומודעה",c:"#ffd84a",k:"#111"},
+ skill:{n:"סקיל של קלוד",c:"#1f5cff",k:"#fff"},music:{n:"מוזיקה",c:"#0a7f4f",k:"#fff"}
 };
-const ROLE={hook:"הפתיחה (0–3 שניות)",script:"מבנה ותסריט",edit:"סגנון עריכה וקצב",text:"טקסט וכתוביות",fx:"אפקט ויזואלי",thumb:"שער / פריים ראשון",format:"הפורמט הכללי",sound:"סאונד",creator:"הסגנון הכללי",ai:"סגנון וידאו AI",product:"צילום והצגת מוצר"};
+const DEPTS=[["edit","סגנון עריכה",["edit"]],["fx","אפקטים וסקילים",["fx","skill","ai"]],["creator","יוצרים",["creator"]],["music","מוזיקה",["music","sound"]],["text","כתוביות",["text"]],["open","פתיחים ותמבניילים",["hook","thumb"]],["struct","מבנה ופורמט",["script","format","product"]]];
+const deptOf=k=>DEPTS.find(d=>d[0]===k);
+const ROLE={hook:"הפתיחה (0–3 שניות)",script:"מבנה ותסריט",edit:"סגנון עריכה וקצב",text:"טקסט וכתוביות",fx:"אפקט ויזואלי",thumb:"שער / פריים ראשון",format:"הפורמט הכללי",sound:"סאונד",creator:"הסגנון הכללי",ai:"סגנון וידאו AI",product:"צילום והצגת מוצר",skill:"אפקט שמיוצר בסקיל",music:"מוזיקה"};
 const G={
  hook:'<path d="M60 8v52a22 22 0 1 1-44 0v-8l12 8" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>',
  script:'<path d="M10 16h76M10 36h60M10 56h70M10 76h40" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>',
@@ -165,7 +243,9 @@ const G={
  sound:'<path d="M8 45h8M24 28v34M38 12v66M52 30v30M66 20v50M80 40v10" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>',
  creator:'<circle cx="45" cy="30" r="20" fill="currentColor"/><path d="M8 88c4-22 20-32 37-32s33 10 37 32z" fill="currentColor"/>',
  ai:'<path d="M45 4c4 26 14 36 40 41-26 4-36 14-40 41-4-27-14-37-41-41 27-5 37-15 41-41z" fill="currentColor"/>',
- product:'<path d="M10 28 45 10l35 18v36L45 82 10 64z M10 28l35 18 35-18M45 46v36" fill="none" stroke="currentColor" stroke-width="7"/>'
+ product:'<path d="M10 28 45 10l35 18v36L45 82 10 64z M10 28l35 18 35-18M45 46v36" fill="none" stroke="currentColor" stroke-width="7"/>',
+ skill:'<path d="M14 76 62 28M56 10v12M70 24h12M66 14l8-8M24 30l6 6M30 24l-6 6" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>',
+ music:'<path d="M34 70V18l42-8v50" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="24" cy="70" r="12" fill="currentColor"/><circle cx="66" cy="62" r="12" fill="currentColor"/>'
 };
 let SEED=[],REAL=[],CATS=[],CFG={};
 
@@ -174,8 +254,8 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
 const okUrl=u=>typeof u==="string"&&/^https:\/\//.test(u);
 const KEY="hamadaf-v2";
-let st={s:{},cart:[],brief:{what:"",plat:"9:16 — רילס / טיקטוק / שורטס",len:"30 שניות",lang:"עברית"}};
-try{const j=JSON.parse(localStorage.getItem(KEY));if(j)st={...st,...j,brief:{...st.brief,...(j.brief||{})}}}catch(e){}
+let st={s:{},cart:[],series:{active:null,list:{}},brief:{what:"",plat:"9:16 — רילס / טיקטוק / שורטס",len:"30 שניות",lang:"עברית"}};
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j)st={...st,...j,brief:{...st.brief,...(j.brief||{})},series:{active:null,list:{},...(j.series||{})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 let filt="",src="",qtext="",view="foryou",openId=null;
 let fixed=new Set();
@@ -186,9 +266,10 @@ const vOf=id=>st.s[id]?.v||0;
 const inCart=id=>st.cart.some(c=>c.id===id);
 const jitter={};const jit=id=>jitter[id]??=Math.random()*.7;
 function prefs(){const w={},tw={};for(const it of A()){const v=vOf(it.id);if(!v)continue;for(const g of it.tags)w[g]=(w[g]||0)+v;tw[it.ty]=(tw[it.ty]||0)+v*.6}for(const c of st.cart){const it=byId(c.id);if(it)for(const g of it.tags)w[g]=(w[g]||0)+.5}return{w,tw}}
-const score=(it,p)=>{let s=0;for(const g of it.tags)s+=p.w[g]||0;return s/Math.sqrt(it.tags.length||1)+(p.tw[it.ty]||0)+jit(it.id)+(it.real||it.demo?.35:0)};
+const hasVis=x=>!!(x.real||(x.demo&&byId(x.demo))||x.yt||x.preview);
+const score=(it,p)=>{let s=0;for(const g of it.tags)s+=p.w[g]||0;return s/Math.sqrt(it.tags.length||1)+(p.tw[it.ty]||0)+jit(it.id)+(hasVis(it)?.45:-.4)};
 function similar(it,n=6){const S=new Set(it.tags);return A().filter(x=>x.id!==it.id&&vOf(x.id)>=0).map(x=>[x,x.tags.filter(g=>S.has(g)).length/new Set([...x.tags,...it.tags]).size+(x.ty===it.ty?.15:0)]).sort((a,b)=>b[1]-a[1]).slice(0,n).map(a=>a[0])}
-function matches(it){if(filt&&it.ty!==filt)return false;if(src==="tt"&&it.p!=="tt")return false;if(src==="ig"&&it.p!=="ig")return false;if(src==="lib"&&it.real)return false;if(!qtext)return true;const h=[it.t,it.d,it.take,it.ex,it.h,it.hook,it.tpl,...it.tags].join(" ").toLowerCase();return qtext.toLowerCase().split(/\s+/).every(w=>h.includes(w))}
+function matches(it){if(filt){const D=deptOf(filt);if(D&&!D[2].includes(it.ty))return false}if(src==="tt"&&it.p!=="tt")return false;if(src==="ig"&&it.p!=="ig")return false;if(src==="lib"&&it.real)return false;if(!qtext)return true;const h=[it.t,it.d,it.take,it.ex,it.h,it.hook,it.tpl,it.artist,it.song,it.skill,...(it.mood||[]),...(it.inst||[]),...it.tags].join(" ").toLowerCase();return qtext.toLowerCase().split(/\s+/).every(w=>h.includes(w))}
 
 /* ---------- live previews ---------- */
 const ttSrc=id=>`https://www.tiktok.com/player/v1/${id}?autoplay=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0`;
@@ -197,7 +278,7 @@ const tt=(w,type,value)=>{try{w.postMessage({"x-tiktok-player":true,type,value},
 addEventListener("message",e=>{let d=e.data;if(typeof d==="string"){try{d=JSON.parse(d)}catch(_){return}}if(!d||!d["x-tiktok-player"])return;if(d.type==="onPlayerReady"){tt(e.source,"mute");tt(e.source,"play")}});
 const io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?mount(e.target):unmount(e.target)},{rootMargin:"120px 0px"});
 function mount(m){if(m.querySelector("iframe"))return;const r=byId(m.dataset.vid);if(!r)return;const f=document.createElement("iframe");f.src=r.p==="tt"?ttSrc(r.vid):igSrc(r.vid);f.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";f.title="@"+r.h;f.setAttribute("scrolling","no");m.appendChild(f)}
-function unmount(m){const f=m.querySelector("iframe");if(f)f.remove();m.dataset.snd=""}
+function unmount(m){const f=m.querySelector("iframe");if(f)f.remove();m.dataset.snd="";m.classList.remove("playing")}
 const observeAll=()=>document.querySelectorAll(".med").forEach(m=>io.observe(m));
 const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>';
 
@@ -206,23 +287,35 @@ const T_=it=>TYPES[it.ty]||TYPES.format;
 const today=new Date();const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const isNew=it=>{if(!it.added)return false;const d=new Date(it.added+"T12:00:00");return (today-d)/864e5<=3};
 function art(it,big){const T=T_(it);const ar=big?"":`aspect-ratio:${["4/5","1/1","3/4","5/4"][[...it.id].reduce((a,c)=>a+c.charCodeAt(0),0)%4]};`;const ini=it.ty==="creator"?`<span class="av">${esc(it.t.replace(/[^\p{L}\s]/gu,"").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join(""))}</span>`:"";return `<button class="art" style="--c:${T.c};--k:${T.k};${ar}" data-open="${esc(it.id)}" ${big?'tabindex="-1"':""}><span class="ty">${esc(T.n)}</span><svg class="g" viewBox="0 0 90 90" aria-hidden="true">${G[it.ty]||G.format}</svg>${ini}<span class="tt">${esc(it.t)}</span></button>`}
-function media(it,big){const r=it.real?it:(it.demo&&byId(it.demo));if(!r)return art(it,big);const T=T_(r);return `<div class="med ${r.p}" data-vid="${esc(r.id)}" style="--c:${T.c};--k:${T.k}"><span class="pl">${r.p==="tt"?"TikTok":"Instagram"}${isNew(it)?" · חדש":""}</span><div class="post"><b>@${esc(r.h)}</b><span>${esc(r.v)} צפיות</span><span>${esc(r.t)}</span></div>${r.p==="tt"?`<button class="snd" data-snd aria-label="סאונד">${spk}</button>`:""}</div>`}
+function media(it,big){if(it.yt&&it.ty==="music")return musicMed(it);const r=it.real?it:(it.demo&&byId(it.demo));
+ if(!r&&it.preview){const T=T_(it);return `<div class="med vid" style="--c:${T.c};--k:${T.k}">${/\.mp4$/.test(it.preview)?`<video src="${esc(it.preview)}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${esc(it.preview)}" alt="" loading="lazy">`}<span class="pl">${it.ty==="skill"?"/"+esc(it.skill):"פריוויו"}</span></div>`}
+ if(!r)return pend(it,big);const T=T_(r);return `<div class="med ${r.p}" data-vid="${esc(r.id)}" style="--c:${T.c};--k:${T.k}"><span class="pl">${r.p==="tt"?"TikTok":"Instagram"}${isNew(it)?" · חדש":""}</span><div class="post"><b>@${esc(r.h)}</b><span>${esc(r.v)} צפיות</span><span>${esc(r.t)}</span></div>${r.p==="tt"?`<button class="snd" data-snd aria-label="סאונד">${spk}</button>`:""}</div>`}
+const skillOf=it=>it.ty==="skill"?it:(it.skill&&byId(it.skill));
+function pend(it,big){const T=T_(it),sk=skillOf(it);const how=sk?`ירונדר עם /${esc(sk.skill)} על קליפ הדמו שלך`:it.ty==="creator"?"חסר סרטון של היוצר. הדבק קישור אחד ונבנה ממנו לולאה":"מחכה לדוגמה אמיתית. נכנס לתור";
+ return `<div class="med pend${big?" big":""}" style="--c:${T.c};--k:${T.k}"><span class="pb">${it.pv==="failed"?"הפריוויו נכשל":"פריוויו בהכנה"}</span><svg class="g" viewBox="0 0 90 90" aria-hidden="true">${G[it.ty]||G.format}</svg><b class="pt">${esc(it.t)}</b><span class="ph">${how}</span><button class="btn sm" data-regen="${esc(it.id)}">צור שוב</button></div>`}
+function musicMed(it){const bars=Array.from({length:30},(_,i)=>`<i style="--h:${22+((i*53)%74)}%;animation-delay:-${(((i*37)%100)/100*1.3).toFixed(2)}s"></i>`).join("");
+ return `<div class="med mu" data-yt="${esc(it.yt)}" style="--bpm:${Number(it.bpm)||90}"><img src="https://i.ytimg.com/vi/${esc(it.yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="pl">YouTube · ${it.rights==="free"?"חופשי":"מוגן ©"}</span><div class="wave">${bars}</div><div class="post"><b>${esc(it.song||it.t)}</b><span>${esc(it.artist||"")}${it.bpm?` · ${esc(it.bpm)} BPM`:""}</span></div><button class="playc" data-play="${esc(it.id)}">▶ 15 שניות מהפזמון</button></div>`}
+function playSong(id,btn){const it=byId(id),m=btn.closest(".med");if(!it||!m)return;m.querySelector("iframe")?.remove();const a=Number(it.chorus)||0;const f=document.createElement("iframe");f.src=`https://www.youtube.com/embed/${encodeURIComponent(it.yt)}?autoplay=1&start=${a}&end=${a+15}&rel=0&modestbranding=1&playsinline=1`;f.allow="autoplay; encrypted-media";f.title=it.t;m.appendChild(f);m.classList.add("playing")}
 const heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 const nope='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const cartI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>';
-const addBtn=id=>`<button class="add" data-cart="${esc(id)}" aria-pressed="${inCart(id)}">${cartI}<span>${inCart(id)?"בסל ✓":"הוסף לסל"}</span></button>`;
+const S=()=>{const a=st.series.active;return a&&st.series.list[a]||null};
+const inS=id=>!!S()?.items.some(x=>x.id===id);
+const addBtn=id=>S()?`<button class="add" data-sadd="${esc(id)}" aria-pressed="${inS(id)}">${cartI}<span>${inS(id)?"בעגלה ✓":"הוסף לעגלה"}</span></button>`:`<button class="add" data-cart="${esc(id)}" aria-pressed="${inCart(id)}">${cartI}<span>${inCart(id)?"בסל ✓":"הוסף לסל"}</span></button>`;
 function card(it){const v=vOf(it.id),T=T_(it);const demoR=!it.real&&it.demo&&byId(it.demo);
- const meta=it.real?`<span>${esc(it.v)} צפיות</span><span>פי ${esc(it.x)} מהרגיל</span>`:`<span>${it.tags.slice(0,3).map(g=>"#"+esc(g)).join(" ")}</span>`;
+ const meta=it.real?`<span>${esc(it.v)} צפיות</span><span>פי ${esc(it.x)} מהרגיל</span>`:it.ty==="music"?`<span class="rb${it.rights==="free"?" free":""}">${it.rights==="free"?"חופשי":"מוגן ©"}</span><span>${esc((it.mood||[]).join(" · "))}</span>`:it.ty==="skill"?`<span>/${esc(it.skill)}</span>`:`<span>${it.tags.slice(0,3).map(g=>"#"+esc(g)).join(" ")}</span>`;
  return `<article class="card" data-card="${esc(it.id)}">${media(it)}<div class="body">${demoR?`<span class="demo">דוגמה חיה: @${esc(demoR.h)}</span>`:""}${!it.real&&isNew(it)?'<span class="newb">חדש</span>':""}<button class="ttl" data-open="${esc(it.id)}">${esc(it.t)}</button><p class="d">${esc(it.d)}</p><div class="meta"><span class="tyb" style="--c:${T.c}"><i></i>${esc(T.n)}</span>${meta}</div><div class="act"><button class="ib like" data-like="${esc(it.id)}" aria-pressed="${v===1}" aria-label="אהבתי">${heart}</button><button class="ib nope" data-nope="${esc(it.id)}" aria-label="פחות כאלה">${nope}</button>${addBtn(it.id)}</div></div></article>`}
 const grid=list=>list.length?`<div class="grid">${list.map(card).join("")}</div>`:`<div class="empty">אין כאן כלום עדיין.</div>`;
 
-function chips(){const ty=Object.entries(TYPES).map(([k,T])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}" style="--c:${T.c}"><i></i>${esc(T.n)}</button>`).join("");
+function chips(){const ty=DEPTS.map(([k,n,tys])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}" style="--c:${T_({ty:tys[0]}).c}"><i></i>${esc(n)}</button>`).join("");
  const so=[["","הכל"],["tt","TikTok"],["ig","Instagram"],["lib","טכניקות"]].map(([k,n])=>`<button class="chip" data-src="${k}" aria-pressed="${src===k}">${n}</button>`).join("");
- $("#chips").innerHTML=so+'<span class="sep"></span>'+`<button class="chip" data-f="" aria-pressed="${!filt}">כל הסוגים</button>`+ty}
-function counts(){const L=A();$("#nAll").textContent=L.length;$("#nLiked").textContent=L.filter(x=>vOf(x.id)===1).length||"";$("#nCats").textContent=CATS.length||"";const n=st.cart.length;$("#nCart").textContent=n;$("#barN").textContent=n+" רפרנסים בסל";$("#bar").classList.toggle("on",n>0&&view!=="checkout")}
+ $("#chips").innerHTML=so+'<span class="sep"></span>'+`<button class="chip" data-f="" aria-pressed="${!filt}">כל המחלקות</button>`+ty}
+function counts(){const L=A();$("#nAll").textContent=L.length;$("#nLiked").textContent=L.filter(x=>vOf(x.id)===1).length||"";$("#nCats").textContent=CATS.length||"";$("#nSer").textContent=Object.keys(st.series.list).length||"";const n=st.cart.length;$("#nCart").textContent=n;$("#barN").textContent=n+" רפרנסים בסל";$("#bar").classList.toggle("on",n>0&&view!=="checkout"&&!S());const sb=$("#newSer"),s=S();sb.textContent=s?"סדרה: "+s.name:"+ פתיחת סדרה חדשה";sb.classList.toggle("on",!!s)}
 function render(){
  dirty();const L=A();document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+view?"page":"false"));chips();counts();
- const m=$("#main");$(".row2").style.display=["checkout","add","cats"].includes(view)?"none":"";
+ const m=$("#main");$(".row2").style.display=["checkout","add","cats","series"].includes(view)||/^(series|shoot)-/.test(view)?"none":"";renderCart();
+ if(view==="series"){m.innerHTML=seriesListHtml();return}
+ if(view.startsWith("series-")||view.startsWith("shoot-")){const sl=view.replace(/^(series|shoot)-/,""),sr=st.series.list[sl];if(!sr){m.innerHTML=`<div class="empty">הסדרה לא נמצאה.</div>`;return}m.innerHTML=view.startsWith("shoot-")?shootHtml(sr):bookHtml(sr);observeAll();bindTiles(m);return}
  if(view==="checkout"){m.innerHTML=checkoutHtml();bindCheckout();return}
  if(view==="add"){m.innerHTML=addHtml();bindAdd();return}
  if(view==="cats"){m.innerHTML=catsHtml();bindCats();return}
@@ -230,23 +323,27 @@ function render(){
   m.innerHTML=`<div class="lead" style="display:block"><a href="#cats" class="note" style="text-decoration:none">→ כל הקטגוריות</a><h2 style="margin:6px 0">${esc(c.name)}</h2><p>${esc(c.summary||c.brief||"")}</p>${c.status!=="ready"?`<p class="stat">בבנייה — הריצה האוטומטית הבאה תמלא את הדף הזה.</p>`:""}<div class="dact"><button class="btn pri" data-catcart="${esc(c.slug)}">הוסף את כל הקטגוריה לסל (${Lc.length})</button><button class="btn" data-catmore="${esc(c.slug)}">בקש עוד לקטגוריה (מקלוד קוד)</button></div></div>`+grid(Lc);observeAll();return}
  let h="";
  if(view==="liked"){const Lk=L.filter(x=>vOf(x.id)===1&&matches(x));h=`<div class="lead"><p>${Lk.length?"כל מה שסימנת בלב.":"עוד לא סימנת כלום. לחץ על הלב בכרטיסים שאתה אוהב."}</p>${Lk.length?`<button class="btn pri" id="allToCart">הוסף את כולם לסל (${Lk.length})</button><button class="btn" id="askMore">בקש מקלוד קוד עוד כאלה</button>`:""}</div>`+(Lk.length?grid(Lk):"")}
- else if(view==="all")h=`<div class="lead"><p>${REAL.length} סרטונים אמיתיים מטיקטוק ואינסטגרם (שהביאו פי כמה מהצפיות הרגילות של היוצר) ועוד ${SEED.length} טכניקות. מתעדכן אוטומטית. הסרטונים מתנגנים בלי סאונד כשהם על המסך.</p></div>`+grid(L.filter(x=>vOf(x.id)!==-1&&matches(x)))
+ else if(view==="all")h=pendStrip()+`<div class="lead"><p>${REAL.length} סרטונים אמיתיים מטיקטוק ואינסטגרם (שהביאו פי כמה מהצפיות הרגילות של היוצר) ועוד ${SEED.length} טכניקות. מתעדכן אוטומטית. הסרטונים מתנגנים בלי סאונד כשהם על המסך.</p></div>`+grid(L.filter(x=>vOf(x.id)!==-1&&matches(x)))
  else{const fresh=L.filter(x=>isNew(x)&&!vOf(x.id)&&matches(x));const p=prefs(),has=Object.values(st.s).some(s=>s&&s.v)||st.cart.length;const freshIds=new Set(fresh.slice(0,12).map(x=>x.id));const list=L.filter(x=>!vOf(x.id)&&matches(x)&&!(freshIds.has(x.id)&&!filt&&!src&&!qtext)).sort((a,b)=>score(b,p)-score(a,p));
-  h=(fresh.length&&!filt&&!src&&!qtext?`<h2 style="margin-top:0">חדש במדף · ${fresh.length}</h2>${grid(fresh.slice(0,12))}<h2>בשבילך</h2>`:"")+`<div class="lead"><p>${has?"מסודר לפי מה שאהבת ומה שבסל. לב = יותר כאלה, ✕ = פחות.":"גלול, תסמן לב על מה שאתה אוהב ו-✕ על מה שלא, והמדף יתאים את עצמו. מה שתרצה להעביר לקלוד — הוסף לסל."}</p></div>`+grid(list)}
+  h=pendStrip()+(fresh.length&&!filt&&!src&&!qtext?`<h2 style="margin-top:0">חדש במדף · ${fresh.length}</h2>${grid(fresh.slice(0,12))}<h2>בשבילך</h2>`:"")+`<div class="lead"><p>${has?"מסודר לפי מה שאהבת ומה שבסל. לב = יותר כאלה, ✕ = פחות.":"גלול, תסמן לב על מה שאתה אוהב ו-✕ על מה שלא, והמדף יתאים את עצמו. מה שתרצה להעביר לקלוד — הוסף לסל."}</p></div>`+grid(list)}
  m.innerHTML=h;observeAll();if(openId)drawer(openId)}
 
 /* in-place updates so playing previews don't restart */
-function patch(id){document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(b=>b.setAttribute("aria-pressed",vOf(id)===1));document.querySelectorAll(`[data-cart="${CSS.escape(id)}"]`).forEach(b=>{b.setAttribute("aria-pressed",inCart(id));b.querySelector("span").textContent=inCart(id)?"בסל ✓":"הוסף לסל"});counts()}
+function patch(id){document.querySelectorAll(`[data-sadd="${CSS.escape(id)}"]`).forEach(b=>{b.setAttribute("aria-pressed",inS(id));b.querySelector("span").textContent=inS(id)?"בעגלה ✓":"הוסף לעגלה"});document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(b=>b.setAttribute("aria-pressed",vOf(id)===1));document.querySelectorAll(`[data-cart="${CSS.escape(id)}"]`).forEach(b=>{b.setAttribute("aria-pressed",inCart(id));b.querySelector("span").textContent=inCart(id)?"בסל ✓":"הוסף לסל"});counts()}
 function rate(id,v){const it=byId(id);if(!it)return;const nv=vOf(id)===v?0:v;const keep=!fixed.has(id);if(nv===0&&!keep)delete st.s[id];else st.s[id]={...(st.s[id]||{}),v:nv,...(keep?{ref:st.s[id]?.ref}:{})};save();
  if(nv===-1){document.querySelector(`.grid [data-card="${CSS.escape(id)}"]`)?.remove();st.cart=st.cart.filter(c=>c.id!==id);save();toast("נסתיר דברים כאלה");if(openId===id)closeDr()}patch(id)}
 function toggleCart(id){if(inCart(id))st.cart=st.cart.filter(c=>c.id!==id);else{st.cart.push({id,note:""});const b=$("#cartBtn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}save();patch(id);if(view==="checkout")render()}
 
 /* ---------- drawer ---------- */
 function drawer(id){const it=byId(id);if(!it){closeDr();return}openId=id;const v=vOf(id),T=T_(it),sim=similar(it);const r=it.real?it:(it.demo&&byId(it.demo));
- const rows=[["מה זה",it.d],["איך ליישם בסרטון",it.take],["ההוק (0–3 שניות)",it.hook],["התבנית",it.tpl],["קצב וסאונד",[it.pace,it.aud].filter(Boolean).join(" · ")],["איפה רואים את זה",it.ex]].filter(r=>r[1]);
+ const mu=it.ty==="music";const sk=skillOf(it);
+ const rows=[...(mu?[["אמן ושיר",`${it.artist} — ${it.song}`],["קצב",`${it.tempo||"—"} · ${it.bpm?it.bpm+" BPM":"BPM יימדד אוטומטית בבניית הפריוויו המקומי"}`],["מצב רוח",(it.mood||[]).join(", ")],["כלים",(it.inst||[]).join(", ")],["שירה",it.voc],["מתאים ל",(it.fits||[]).join(", ")],["זכויות",it.rights==="free"?"חופשי לשימוש":"מוגן (שיר מסחרי). בפרסום הסרטון עלול להיחסם, להיות מושתק או לא לקבל רווחים"],["פזמון",`מתחיל בערך בשנייה ${it.chorus||0}${it.est?" (משוער)":""}`]]:[]),
+  ...(sk&&!it.preview?[["פריוויו",`ירונדר עם /${sk.skill} על קליפ הדמו שלך (5 שניות, 9:16) ויעבור בדיקת פריימים לפני שיוצג.`]]:[]),
+  ["מה זה",mu?"":it.d],["איך ליישם בסרטון",it.take],["ההוק (0–3 שניות)",it.hook],["התבנית",it.tpl],["קצב וסאונד",[it.pace,it.aud].filter(Boolean).join(" · ")],["איפה רואים את זה",it.ex]].filter(r=>r[1]);
  $("#dr").innerHTML=`<div class="hero">${media(it,true)}<button class="ib x" id="drX" aria-label="סגור">${nope}</button></div><div class="in"><div class="meta"><span class="tyb" style="--c:${T.c}"><i></i>${esc(T.n)}</span>${it.real?`<span>@${esc(it.h)} · ${esc(it.v)} צפיות · פי ${esc(it.x)} מהממוצע</span>`:""}</div><h4>${esc(it.t)}</h4>
  ${rows.map(([a,b])=>`<h3>${a}</h3><p>${esc(b)}</p>`).join("")}<h3>תגיות</h3><div class="meta">${it.tags.map(g=>"#"+esc(g)).join(" ")}</div>
- <div class="links">${okUrl(it.url)?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${it.real?(it.p==="tt"?"פתח בטיקטוק":"פתח באינסטגרם"):"פתח מקור"}</a>`:""}${!it.real&&r?`<a href="${esc(r.url)}" target="_blank" rel="noopener">הדוגמה: @${esc(r.h)}</a>`:""}${it.q?`<a href="${esc(yt(it.q))}" target="_blank" rel="noopener">עוד דוגמאות ביוטיוב</a>`:""}</div>
+ <div class="links">${okUrl(it.url)?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${it.real?(it.p==="tt"?"פתח בטיקטוק":"פתח באינסטגרם"):mu?"פתח ביוטיוב":"פתח מקור"}</a>`:""}${!it.real&&r?`<a href="${esc(r.url)}" target="_blank" rel="noopener">הדוגמה: @${esc(r.h)}</a>`:""}${it.q?`<a href="${esc(yt(it.q))}" target="_blank" rel="noopener">עוד דוגמאות ביוטיוב</a>`:""}</div>
+ ${mu?`<div class="dact"><button class="btn pri" data-usesong="${esc(id)}">השתמש בשיר הזה</button><button class="btn" data-eleven="${esc(id)}">צור מוזיקה בסגנון הזה</button></div>`:""}${sk?`<div class="dact"><button class="btn" data-skillcmd="${esc(sk.id)}">העתק פקודה: /${esc(sk.skill)}</button></div>`:""}
  <div class="dact">${addBtn(id)}<button class="ib like" data-like="${esc(id)}" aria-pressed="${v===1}" aria-label="אהבתי">${heart}</button><button class="ib nope" data-nope="${esc(id)}" aria-label="פחות כאלה">${nope}</button>${!fixed.has(id)?`<button class="btn" data-del="${esc(id)}">מחק</button>`:""}</div>
  <h3>דומים</h3><div class="mini">${sim.map(x=>{const t=T_(x);return `<button data-open="${esc(x.id)}" style="--c:${t.c};--k:${t.k}"><small>${esc(t.n)}${x.real?" · "+(x.p==="tt"?"TikTok":"Instagram"):""}</small>${esc(x.t)}</button>`}).join("")}</div></div>`;
  $("#dr").classList.add("on");$("#ov").classList.add("on");$("#dr").scrollTop=0;$("#dr").querySelectorAll(".med").forEach(m=>mount(m));if(location.hash!=="#r-"+id)history.replaceState(null,"","#r-"+id)}
@@ -256,6 +353,8 @@ function closeDr(){openId=null;$("#dr").classList.remove("on");$("#ov").classLis
 function block(it,i,note){const T=T_(it);const r=!it.real&&it.demo&&byId(it.demo);const L=[`### ${i}. ${it.t}`,`- סוג: ${T.n} — תפקיד בסרטון: ${ROLE[it.ty]||"השראה כללית"}`];
  if(it.real)L.push(`- סרטון: ${it.url} (@${it.h} ב${it.p==="tt"?"טיקטוק":"אינסטגרם"} · ${it.v} צפיות · פי ${it.x} מהממוצע של היוצר)`);else if(okUrl(it.url))L.push(`- קישור: ${it.url}`);
  if(r)L.push(`- דוגמה חיה: ${r.url} (@${r.h})`);
+ if(it.ty==="music")L.push(`- שיר: ${it.artist} — ${it.song} · קצב ${it.tempo||"—"}${it.bpm?` (${it.bpm} BPM)`:""} · מצב רוח: ${(it.mood||[]).join(", ")} · כלים: ${(it.inst||[]).join(", ")} · ${it.voc||""}`,`- זכויות: ${it.rights==="free"?"חופשי":"מוגן — לא להוריד מיוטיוב. ברירת המחדל: מוזיקה מקורית מ-Eleven Music בסגנון הזה, לפי התגיות בלבד ובלי שם האמן"}`);
+ const sk=skillOf(it);if(sk)L.push(`- סקיל: הפעל /${sk.skill} ואחריו /render-check`);
  if(it.d)L.push(`- מה זה: ${it.d}`);if(it.hook)L.push(`- ההוק (0–3 שניות): ${it.hook}`);if(it.tpl)L.push(`- התבנית: ${it.tpl}`);if(it.pace||it.aud)L.push(`- קצב: ${it.pace||"—"} · סאונד: ${it.aud||"—"}`);
  if(it.take)L.push(`- הוראות ביצוע: ${it.take}`);if(it.q&&!it.real)L.push(`- עוד דוגמאות: ${yt(it.q)}`);
  L.push(`- **מה אני רוצה לקחת מזה:** ${note.trim()||(it.real?"את ההוק, התבנית והקצב — לא את הנושא ולא את התוכן":"את הטכניקה כפי שמתוארת בהוראות הביצוע")}`);return L.join("\n")}
@@ -321,6 +420,17 @@ function addHtml(){return `<div class="co"><form class="form" id="addF"><h2>הו
 <label>מה אהבתי בזה<textarea name="d" maxlength="400"></textarea></label>
 <label>תגיות <span class="hint">(מופרדות בפסיק)</span><input name="tags" placeholder="קצב-מהיר, טקסט-גדול"></label>
 <button class="btn pri" type="submit">שמור למדף</button></form>
+<form class="form" id="songF"><h2>הוסף שיר לספריית המוזיקה</h2><p class="note" style="margin:0">רק קישור ותגיות. המדף לא מוריד שירים מיוטיוב. ה-BPM יימדד אוטומטית מקובץ שמע מקומי (tools/local_worker.py bpm).</p>
+<label>קישור ליוטיוב<input name="yt" required inputmode="url" placeholder="https://www.youtube.com/watch?v=…"></label>
+<label>אמן<input name="artist" required maxlength="40" placeholder="ישי ריבו"></label><label>שיר<input name="song" required maxlength="60"></label>
+<label>קצב<select name="tempo">${["איטי","איטי-בינוני","בינוני","בינוני-מהיר","מהיר"].map(v=>`<option ${v==="בינוני"?"selected":""}>${v}</option>`).join("")}</select></label>
+<label>מצב רוח <span class="hint">(בפסיקים)</span><input name="mood" placeholder="מרומם, אופטימי"></label>
+<label>כלים <span class="hint">(בפסיקים)</span><input name="inst" placeholder="גיטרה אקוסטית, תופים"></label>
+<label>שירה<select name="voc"><option>עם שירה</option><option>ניגון בלי מילים</option><option>עם שירה ומקהלה</option></select></label>
+<label>מתאים ל <span class="hint">(בפסיקים)</span><input name="fits" placeholder="הוק, רקע לדיבור, סיום"></label>
+<label>הפזמון מתחיל בשנייה<input name="chorus" type="number" min="0" max="600" value="45"></label>
+<label>זכויות<select name="rights"><option value="protected">מוגן (ברירת מחדל)</option><option value="free">חופשי לשימוש</option></select></label>
+<button class="btn pri" type="submit">הוסף לספרייה</button></form>
 <div class="form"><h2>ייבוא מקלוד קוד</h2><p class="note" style="margin:0">בלשונית "אהבתי" יש כפתור "בקש מקלוד קוד עוד כאלה". הוא מעתיק בקשה שקלוד קוד עונה עליה ב-JSON — הדבק את התשובה כאן.</p><textarea id="imp" style="min-height:160px" placeholder='[{"url":"https://www.tiktok.com/@…/video/…","t":"…","ty":"edit",…}]'></textarea><button class="btn ink" id="impB">ייבא</button>
 <h2>גיבוי</h2><p class="note" style="margin:0">הכל נשמר בדפדפן הזה. גבה מדי פעם, או העבר למחשב אחר.</p><div class="dact" style="margin:0"><button class="btn" id="expB">הורד קובץ גיבוי</button><label class="btn" style="display:inline-flex">טען גיבוי<input type="file" id="resB" accept=".json,application/json" hidden></label></div></div></div>`}
 function parseUrl(u){let m=u.match(/tiktok\.com\/@([\w.\-]+)\/video\/(\d+)/);if(m)return{p:"tt",h:m[1],vid:m[2]};m=u.match(/instagram\.com\/(?:reel|reels|p)\/([\w\-]+)/);if(m)return{p:"ig",h:"",vid:m[1]};return null}
@@ -328,7 +438,12 @@ function mkRef(o){const url=String(o.url||"").trim();if(url&&!okUrl(url))return 
  const r={ty,t:s(o.t||o.title,90),d:s(o.d,400),take:s(o.take,700),ex:s(o.ex,160),tags:(Array.isArray(o.tags)?o.tags:String(o.tags||"").split(/[,،]/)).map(g=>s(g,24).trim().replace(/^#/,"")).filter(Boolean).slice(0,8),hook:s(o.hook,400),tpl:s(o.tpl,500),pace:s(o.pace,60),aud:s(o.aud,80),url,q:s(o.q,80)};
  if(pu){r.real=1;r.p=pu.p;r.vid=pu.vid;r.h=s(o.handle||o.h||pu.h||(pu.p==="ig"?"instagram":""),40).replace(/^@/,"");r.v=s(o.views||o.v||"—",12);r.x=s(o.x||"—",8)}
  if(!r.t)return null;return{id:(pu?pu.p+"-"+pu.vid:"u-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),r}}
-function bindAdd(){$("#addF").onsubmit=e=>{e.preventDefault();const F=Object.fromEntries(new FormData(e.target));const m=mkRef(F);if(!m){toast("בדוק את הקישור והשם");return}st.s[m.id]={v:1,ref:{...m.r,own:1}};save();toast("נשמר במדף");location.hash="#liked"};
+const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/)||String(u||"").match(/^([\w-]{11})$/);return m?m[1]:null};
+const csv=v=>String(v||"").split(/[,،]/).map(x=>x.trim()).filter(Boolean).slice(0,6);
+function bindAdd(){$("#songF").onsubmit=e=>{e.preventDefault();const F=Object.fromEntries(new FormData(e.target));const y=ytId(F.yt);if(!y){toast("זה לא קישור יוטיוב תקין");return}
+ const artist=String(F.artist).trim().slice(0,40),song=String(F.song).trim().slice(0,60),mood=csv(F.mood),inst=csv(F.inst),fits=csv(F.fits);
+ const ref={ty:"music",t:`${artist} — ${song}`,d:[mood.join(", "),inst.join(", ")].filter(Boolean).join(". "),artist,song,yt:y,url:"https://www.youtube.com/watch?v="+y,bpm:null,tempo:F.tempo,mood,inst,voc:F.voc,fits,rights:F.rights==="free"?"free":"protected",chorus:Math.max(0,Number(F.chorus)||0),est:1,tags:["מוזיקה",...mood,...fits].slice(0,6),pv:"live",own:1};
+ st.s["mu-"+y]={v:1,ref};save();toast("השיר נוסף לספרייה");filt="music";location.hash="#liked"};$("#addF").onsubmit=e=>{e.preventDefault();const F=Object.fromEntries(new FormData(e.target));const m=mkRef(F);if(!m){toast("בדוק את הקישור והשם");return}st.s[m.id]={v:1,ref:{...m.r,own:1}};save();toast("נשמר במדף");location.hash="#liked"};
  $("#impB").onclick=()=>{let arr;try{const t=$("#imp").value;arr=JSON.parse(t.slice(t.indexOf("["),t.lastIndexOf("]")+1))}catch(e){toast("זה לא JSON תקין");return}let n=0;for(const o of Array.isArray(arr)?arr:[]){const m=mkRef(o||{});if(m&&!fixed.has(m.id)&&!st.s[m.id]){st.s[m.id]={v:0,ref:{...m.r,imp:1}};n++}}save();toast(`יובאו ${n} רפרנסים`);location.hash="#foryou"};
  $("#expB").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,1)],{type:"application/json"}));a.download="hamadaf-backup.json";a.click()};
  $("#resB").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(j&&j.s){st={...st,...j};save();toast("הגיבוי נטען");render()}}catch(_){toast("קובץ לא תקין")}}}
@@ -340,11 +455,182 @@ ${lk.map(x=>`- ${x.t} [${x.ty}] ${x.real?x.url:""} (${x.tags.join(", ")})`).join
 החזר JSON בלבד — מערך, שכל פריט בו:
 {"url":"קישור מלא לסרטון","handle":"שם המשתמש","views":"1.2M","x":"פי כמה מהממוצע","ty":"${Object.keys(TYPES).join("|")}","t":"כותרת קצרה בעברית","d":"משפט אחד בעברית: מה רואים ולמה זה עובד","tags":["עד 5, מתוך: ${[...new Set(SEED.flatMap(x=>x.tags).concat(REAL.flatMap(x=>x.tags)))].join(", ")}"],"hook":"מה קורה ב-0–3 שניות (ויזואל, טקסט, סאונד)","tpl":"התבנית במשפט או שניים","pace":"קצב","aud":"סאונד"}`}
 
+/* ---------- missing previews ---------- */
+function pendStrip(){const P=A().filter(x=>!hasVis(x)&&vOf(x.id)!==-1);if(!P.length)return"";
+ return `<details class="miss"><summary><b>חסר פריוויו · ${P.length}</b> — פריטים שמחכים לדוגמה ויזואלית. הם לא יוצגו כטקסט בלבד.</summary><div class="mrow">${P.map(x=>`<button class="mchip" data-open="${esc(x.id)}">${esc(x.t)}</button>`).join("")}</div><div class="dact"><button class="btn" id="regenAll">צור שוב את כולם (בקשה לקלוד קוד)</button></div></details>`}
+function regenPrompt(L){const sk=L.filter(x=>skillOf(x)),other=L.filter(x=>!skillOf(x));return `צור פריוויו ויזואלי לפריטים במדף (הריפו hamadaf) שעדיין אין להם. פעל לפי AGENT.md, סעיף "פריוויו לכל פריט".
+${sk.length?`
+סקילים — רנדר כל אחד על קליפ הדמו demo/demo-clip.mp4 (5 שניות, 9:16), הפעל /render-check על התוצאה (אין חורים בגוף, טקסט לא חתוך, טקסט לא על הפנים, עברית מימין לשמאל), שמור ל-previews/<id>.mp4 וסמן preview ו-pv:"ready":
+${sk.map(x=>`- ${x.id}: /${skillOf(x).skill} — ${x.t}`).join("\n")}
+`:""}${other.length?`
+טכניקות ויוצרים — מצא סרטון אמיתי שמדגים כל אחד (vidiq_instagram_tiktok_outlier_search), הוסף אותו למדף כפריט אמיתי וקשר אליו ב-demo:
+${other.map(x=>`- ${x.id}: ${x.t}${x.q?` (חיפוש: ${x.q})`:""}`).join("\n")}
+`:""}
+בסוף: python3 scripts/validate.py, קומיט ו-push ל-main.`}
+
+/* ---------- dialog ---------- */
+let dlgCb={},dlgGen=0;
+function dlg(html,acts){const d=$("#dlg");dlgGen++;d.innerHTML=`<form class="dlgin" novalidate>${html}</form>`;dlgCb=acts||{};if(!d.open)d.showModal();d.querySelector("input:not([type=radio]),textarea")?.focus();return d}
+function dlgRun(act){const d=$("#dlg"),f=dlgCb[act],g=dlgGen;const fd=Object.fromEntries(new FormData(d.querySelector("form")));const r=f?f(fd):undefined;if(r!==false&&g===dlgGen)d.close()}
+$("#dlg").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b){e.preventDefault();dlgRun(b.dataset.act)}else if(e.target.id==="dlg")$("#dlg").close()});
+$("#dlg").addEventListener("submit",e=>{e.preventDefault();if(dlgCb.ok)dlgRun("ok")});
+
+/* ---------- music ---------- */
+const EN={"אופטימי":"optimistic","חגיגי":"festive","מרגש":"emotional","מרומם":"uplifting","מתפלל":"prayerful, devotional","שמח":"joyful","שקט":"calm, intimate",
+ "גיטרה":"guitar","גיטרה אקוסטית":"acoustic guitar","גיטרה חשמלית":"electric guitar","גיטרות":"guitars","גיטרות אקוסטיות":"acoustic guitars","חצוצרה":"trumpet","יוקללה":"ukulele","כינורות":"violins","מחיאות כפיים":"hand claps","מיתרים":"strings","מקהלה":"choir","סאז":"saz","סקסופון":"saxophone","פסנתר":"piano","צ׳לו":"cello","קאנון":"qanun","קולות":"vocal harmonies","קלידים":"keys","קמנצ׳ה":"kamancheh","שריקה":"whistling","תופים":"drums","תזמורת":"orchestra","תכנותים":"programmed beats",
+ "ניגון בלי מילים":"wordless vocal melody (nigun-style humming, no lyrics)","עם שירה":"instrumental only, no vocals","עם שירה ומקהלה":"instrumental with a wordless choir pad, no lyrics"};
+const TEMPO={"איטי":"slow, around 70 BPM","איטי-בינוני":"slow to medium, around 82 BPM","בינוני":"medium, around 95 BPM","בינוני-מהיר":"medium-fast, around 110 BPM","מהיר":"fast, around 125 BPM"};
+const FITS={"הוק":"a punchy first 3 seconds that grabs attention","סיום":"a clear, satisfying ending","סיכום":"a warm summarizing outro","סיכום טועמיה":"a warm community-evening recap","רקע לדיבור":"sitting under a talking voice without masking it"};
+function elevenPrompt(it,secs){const tr=a=>(a||[]).map(x=>EN[x]||x);const L=secs||Number(S()?.len)||60;
+ return `Original instrumental track, ${L} seconds, for a vertical (9:16) short video with a speaker talking over it.
+Mood: ${tr(it.mood).join(", ")||"uplifting"}.
+Tempo: ${TEMPO[it.tempo]||"medium"}${it.bpm?` (${it.bpm} BPM)`:""}.
+Instruments: ${tr(it.inst).join(", ")||"acoustic guitar, light drums"}.
+Vocals: ${EN[it.voc]||"no vocals"}.
+Style: contemporary Jewish-Israeli pop with Middle-Eastern color, warm and modern production.
+Structure: ${(it.fits||[]).map(f=>FITS[f]||f).join("; ")||"intro, build, release"}; keep the mid-range clear for speech.
+Do not imitate any specific existing song, melody or artist.`}
+const RIGHTS_TXT="השיר הזה מוגן בזכויות יוצרים. בפרסום ביוטיוב או באינסטגרם הסרטון עלול להיחסם, להיות מושתק או לא לקבל רווחים. מתאים בעיקר לשימוש לא מסחרי.";
+function rightsAlert(id,done){const it=byId(id);if(!it)return;if(it.rights==="free"){done("ok");return}
+ dlg(`<h3>${esc(it.artist)} — ${esc(it.song)}</h3><p>${RIGHTS_TXT}</p><div class="dact"><button class="btn" data-act="use">להשתמש בכל זאת</button><button class="btn pri" data-act="gen">לייצר מוזיקה מקורית בסגנון הזה</button></div>`,{use:()=>done("protected"),gen:()=>done("eleven")})}
+function elevenDlg(id){const it=byId(id);if(!it)return;const p=elevenPrompt(it);
+ dlg(`<h3>מוזיקה מקורית בסגנון "${esc(it.song)}"</h3><p class="note" style="margin-top:0">הבקשה בנויה מהתגיות בלבד (מצב רוח, קצב, כלים) — בלי שם האמן ובלי השיר. מדביקים ב-Eleven Music, או מריצים מקומית עם tools/local_worker.py eleven.</p><textarea readonly style="width:100%;min-height:190px;direction:ltr;text-align:left;font:13px/1.5 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft)">${esc(p)}</textarea><div class="dact"><button class="btn pri" data-act="copy">העתק</button><button class="btn" data-act="x">סגור</button></div>`,{copy:()=>{copy(p)}})}
+function useSong(id){rightsAlert(id,mode=>{if(mode==="eleven"){if(S())putS(id,"music","",{music:"eleven"});elevenDlg(id);return}
+ if(S()){putS(id,"music","",mode==="protected"?{protectedOk:true}:{});toast(mode==="protected"?"נוסף לעגלה — השימוש בשיר המוגן יירשם בספר":"נוסף לעגלה")}
+ else{if(!inCart(id))st.cart.push({id,note:mode==="protected"?"שימוש בשיר המקורי — אישרתי שהוא מוגן בזכויות יוצרים":""});save();patch(id);toast("נוסף לסל")}})}
+
+/* ---------- series ---------- */
+const SROLES=[["main","סגנון ראשי"],["alt","סגנון חלופי"],["open","אפקט לפתיח"],["behind","אנימציה מאחורי הדובר"],["fx","אפקט באמצע"],["music","מוזיקה"],["captions","כתוביות"],["thumb","תמבנייל"],["inspo","השראה כללית"]];
+const RN=Object.fromEntries(SROLES);
+const NEED=[["main","אין עדיין סגנון ראשי"],["music","אין עדיין מוזיקה"],["open","אין עדיין פתיח"],["captions","אין עדיין כתוביות"]];
+function roleGuess(it){const s=S(),has=r=>s?.items.some(x=>x.role===r);const tx=(it.t+" "+it.tags.join(" ")+" "+(it.d||""));
+ if(it.ty==="music"||it.ty==="sound")return"music";if(it.ty==="text")return"captions";if(it.ty==="hook")return"open";if(it.ty==="thumb")return"thumb";
+ if(it.ty==="fx"||it.ty==="skill"||it.ty==="ai")return/מאחור|בחדר|חדר|קיר|רקע/.test(tx)?"behind":/הוק|פתיח|שנייה הראשונה/.test(tx)?"open":"fx";
+ if(it.ty==="edit"||it.ty==="creator"||it.real||it.ty==="format")return has("main")?"alt":"main";return"inspo"}
+const missing=s=>NEED.filter(([r])=>!s.items.some(x=>x.role===r)).map(a=>a[1]);
+const touch=()=>{const s=S();if(s){s.updated=new Date().toISOString();if(s.status==="closed")s.status="editing"}save()};
+function seriesForm(slug){const s=slug&&st.series.list[slug];const o=(v,cur,lab)=>`<option value="${v}" ${String(cur)===String(v)?"selected":""}>${lab||v}</option>`;
+ dlg(`<h3>${s?"פרטי הסדרה":"פתיחת סדרה חדשה"}</h3><div class="form" style="padding:0;border:0;background:none;box-shadow:none">
+<label>שם הסדרה<input name="name" required maxlength="60" value="${esc(s?.name||"")}" placeholder="למשל: דקה של אמונה"></label>
+<label>דובר<input name="speaker" maxlength="60" value="${esc(s?.speaker||"")}" placeholder="למשל: הרב טבדי"></label>
+<label>נושא<input name="topic" maxlength="140" value="${esc(s?.topic||"")}" placeholder="על מה הסדרה"></label>
+<label>אורך יעד<select name="len">${[45,60,75,90].map(v=>o(v,s?.len||60,v+" שניות")).join("")}</select></label>
+<label>פורמט<select name="fmt">${o("9:16",s?.fmt||"9:16","9:16 — רילס / שורטס")}${o("1:1",s?.fmt,"1:1 — ריבוע")}${o("16:9",s?.fmt,"16:9 — יוטיוב")}</select></label></div>
+<div class="dact"><button class="btn pri" data-act="ok">${s?"שמור":"פתח סדרה והתחל לקנות"}</button><button class="btn" data-act="x">ביטול</button></div>`,
+ {ok:f=>{const name=String(f.name||"").trim().slice(0,60);if(!name){toast("צריך שם לסדרה");return false}const meta={name,speaker:String(f.speaker||"").trim().slice(0,60),topic:String(f.topic||"").trim().slice(0,140),len:Number(f.len)||60,fmt:String(f.fmt||"9:16")};
+  if(s){Object.assign(s,meta);st.series.active=s.slug;touch()}else{const slug="s-"+Date.now().toString(36);st.series.list[slug]={slug,...meta,status:"open",created:new Date().toISOString(),updated:new Date().toISOString(),items:[],versions:[],episodes:[],rules:[]};st.series.active=slug;save();toast("מצב קנייה: כל כרטיס מקבל \"הוסף לעגלה\"");if(view.startsWith("series"))location.hash="#foryou"}
+  render()}})}
+function putS(id,role,note,extra){const s=S();if(!s)return;s.items=s.items.filter(x=>x.id!==id);s.items.push({id,role,note:note||"",...(extra||{})});touch();patch(id);renderCart(true)}
+function rolePick(id){const it=byId(id),s=S();if(!it||!s)return;if(inS(id)){s.items=s.items.filter(x=>x.id!==id);touch();patch(id);renderCart();return}const g=roleGuess(it);
+ dlg(`<h3>איזה תפקיד יש לזה בסדרה?</h3><p class="note" style="margin-top:0">${esc(it.t)}</p><div class="roles">${SROLES.map(([k,n])=>`<label class="rl"><input type="radio" name="role" value="${k}" ${k===g?"checked":""}>${n}</label>`).join("")}</div>
+<label style="display:grid;gap:4px;margin-top:12px">הערה <span class="hint">(לא חובה)</span><textarea name="note" maxlength="300" placeholder="למשל: רק את הכניסה של הטקסט, לא את הצבעים" style="min-height:70px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--soft)"></textarea></label>
+<div class="dact"><button class="btn pri" data-act="ok">הוסף לעגלה</button><button class="btn" data-act="x">ביטול</button></div>`,
+ {ok:f=>{const role=RN[f.role]?f.role:g,note=String(f.note||"").trim().slice(0,300);
+  if(it.ty==="music"&&it.rights!=="free"){rightsAlert(id,m=>{if(m==="eleven"){putS(id,role,note,{music:"eleven"});elevenDlg(id)}else putS(id,role,note,{protectedOk:true})});return}
+  putS(id,role,note)}})}
+function tileHtml(x,i){const it=byId(x.id);if(!it)return"";const T=T_(it),r=it.real?it:(it.demo&&byId(it.demo));
+ const bg=it.ty==="music"?`<img src="https://i.ytimg.com/vi/${esc(it.yt)}/mqdefault.jpg" alt="">`:it.preview?(/\.mp4$/.test(it.preview)?`<video src="${esc(it.preview)}" muted loop playsinline preload="metadata"></video>`:`<img src="${esc(it.preview)}" alt="">`):"";
+ return `<div class="tile${r?" "+r.p:""}" style="--c:${T.c};--k:${T.k}" data-tile="${esc(x.id)}" ${r?`data-tv="${esc(r.id)}"`:""} title="${esc(it.t)}" role="button" tabindex="0">${bg}<span class="role">${esc(RN[x.role]||x.role)}</span>${x.protectedOk?'<span class="tp">© מוגן</span>':x.music==="eleven"?'<span class="tp">מקורי</span>':!hasVis(it)?'<span class="tp">פריוויו בהכנה</span>':""}<span class="tn">${esc(it.t)}</span></div>`}
+function bindTiles(root){root.querySelectorAll(".tile").forEach(el=>{const on=()=>{const v=el.querySelector("video");if(v){v.play().catch(()=>{});return}const id=el.dataset.tv;if(!id||el.querySelector("iframe"))return;const r=byId(id);if(!r)return;const f=document.createElement("iframe");f.src=r.p==="tt"?ttSrc(r.vid):igSrc(r.vid);f.allow="autoplay; encrypted-media";f.loading="lazy";el.appendChild(f)};
+ const off=()=>{el.querySelector("iframe")?.remove();el.querySelector("video")?.pause()};el.onmouseenter=on;el.onfocus=on;el.onmouseleave=off;el.onblur=off;el.onclick=()=>drawer(el.dataset.tile)})}
+function renderCart(bump){const c=$("#scart"),s=S();if(!s||/^(series|shoot)-/.test(view)){c.classList.remove("on");c.innerHTML="";return}const miss=missing(s);
+ c.innerHTML=`<div class="sh"><button class="sx" id="scMin" aria-label="מזער">${c.classList.contains("min")?"▴":"▾"}</button><div><small>עגלת סדרה${s.versions.length?` · גרסה ${s.versions.length} ${s.status==="closed"?"סגורה":"בעריכה"}`:""}</small><b>${esc(s.name)}</b></div><span class="n">${s.items.length}</span><button class="sx" id="scX" aria-label="צא ממצב קנייה" title="צא ממצב קנייה">✕</button></div>
+ <div class="tiles">${s.items.map(tileHtml).join("")||`<p class="note" style="grid-column:1/-1;margin:6px">לחץ "הוסף לעגלה" על כל כרטיס במדף. כל פריט מקבל תפקיד בסדרה.</p>`}</div>
+ <div class="sfoot">${miss.length?`<p class="missl">${miss.join(" · ")}</p>`:'<p class="okl">העגלה שלמה ✓</p>'}<div class="dact" style="margin:8px 0 0"><button class="btn pri" id="scClose">סגור לספר סדרה</button><button class="btn" id="scEdit">פרטים</button></div></div>`;
+ c.classList.add("on");bindTiles(c);if(bump){c.classList.remove("min");const n=c.querySelector(".n");n.animate([{transform:"scale(1.5)"},{transform:"scale(1)"}],{duration:300})}}
+function closeSeries(force){const s=S();if(!s)return;if(!s.items.length){toast("העגלה ריקה");return}const miss=missing(s);
+ if(miss.length&&!force){dlg(`<h3>העגלה עוד לא שלמה</h3><ul>${miss.map(m=>`<li>${m}</li>`).join("")}</ul><p>אפשר לסגור בכל זאת ולהשלים בגרסה הבאה.</p><div class="dact"><button class="btn" data-act="x">חזרה לקניות</button><button class="btn pri" data-act="go">סגור בכל זאת</button></div>`,{go:()=>{setTimeout(()=>closeSeries(true))}});return}
+ const v=s.versions.length+1;s.versions.push({v,date:new Date().toISOString(),meta:{name:s.name,speaker:s.speaker,topic:s.topic,len:s.len,fmt:s.fmt},items:JSON.parse(JSON.stringify(s.items)),missing:miss});s.status="closed";s.updated=new Date().toISOString();st.series.active=null;save();toast(`ספר הסדרה נסגר — גרסה ${v}`);location.hash="#series-"+s.slug;if(view==="series-"+s.slug)render()}
+const SB=s=>s.items.map(x=>({...x,it:byId(x.id)})).filter(x=>x.it);
+const byRole=(s,...r)=>SB(s).filter(x=>r.includes(x.role));
+function seriesListHtml(){const L=Object.values(st.series.list).sort((a,b)=>(b.updated||"").localeCompare(a.updated||""));
+ return `<div class="lead" style="display:block"><h2 style="margin-top:0">סדרות</h2><p>כל סדרה נבנית בעגלה ונסגרת לספר סדרה: סגנון, אפקטים, מוזיקה, כתוביות, כללים ודף צילום לטלפון. כל עדכון שומר גרסה חדשה.</p><div class="dact"><button class="btn pri" id="newSer2">+ פתיחת סדרה חדשה</button></div></div>`+
+ (L.length?`<div class="serl">${L.map(s=>`<a href="#series-${esc(s.slug)}"><span class="ver">${s.versions.length?`גרסה ${s.versions.length}${s.status==="closed"?"":" · בעריכה"}`:"עוד לא נסגרה"}${st.series.active===s.slug?" · פתוחה לקניות":""}${s.remote?" · שמורה בריפו":""}</span><h3 style="margin:4px 0">${esc(s.name)}</h3><span class="note">${esc([s.speaker,s.topic].filter(Boolean).join(" · "))}</span><div class="collage">${SB(s).slice(0,5).map(x=>tileHtml(x)).join("")}</div></a>`).join("")}</div>`:`<div class="empty">אין עדיין סדרות.</div>`)}
+function bookCard(x,extra){return `<div>${extra||""}${card(x.it).replace('<article class="card"',`<article class="card" data-role="${esc(x.role)}"`)}${x.note?`<p class="note" style="margin:4px 2px">הערה: ${esc(x.note)}</p>`:""}</div>`}
+const WHEN={open:"0–3 שניות",behind:"לאורך הדיבור, מאחורי הדובר",fx:"באמצע, על משפט מפתח",thumb:"פריים ראשון / קאבר"};
+function shootRules(s){const R=SB(s),has=r=>R.some(x=>x.role===r);const out={frame:[],light:[],sound:[],broll:[]};
+ out.frame.push(s.fmt==="9:16"?"מצלמים לאורך (9:16), העיניים בשליש העליון של המסך, הראש לא נחתך.":s.fmt==="1:1"?"מצלמים ריבוע או לאורך עם מקום למעלה ולמטה לחיתוך ל-1:1.":"מצלמים לרוחב (16:9), הדובר בשליש של המסך.");
+ out.frame.push("שוט בינוני: מהחזה ומעלה. הטלפון בגובה העיניים, על חצובה.");
+ if(has("behind"))out.frame.push("משאירים מקום ריק מאחורי הדובר ומעל הראש, ואת הקיר נקי — שם תיכנס האנימציה. לא לעמוד צמוד לקיר: לפחות מטר.");
+ if(has("captions"))out.frame.push("משאירים את השליש התחתון פנוי מידיים וחפצים — שם יושבות הכתוביות. הכתוביות אף פעם לא על הפנים.");
+ if(has("open"))out.frame.push("השנייה הראשונה: מתחילים כבר באמצע משפט, מבט ישר למצלמה, בלי \"שלום\". מצלמים 2–3 גרסאות של משפט הפתיחה.");
+ if(R.some(x=>/דולי|שיבוט|clones|vertigo|hook-fx/.test(x.it.t+(x.it.skill||"")+x.it.tags.join(" "))))out.frame.push("לאפקט הפתיחה: 3 שניות של הדובר בלי לזוז לפני שמתחיל לדבר, והמצלמה לא זזה.");
+ out.light.push("אור רך מהצד או מחלון מול הדובר. לא אור חזק מאחוריו.");
+ out.light.push(has("behind")?"רקע פשוט בצבע אחיד וחלק, בלי חלונות או מסכים מאחור — כדי שהגזירה של הדובר תהיה נקייה.":"רקע מסודר עם עומק (מדפי ספרים, מנורה). לא קיר לבן ריק.");
+ out.sound.push("מיקרופון דש או מיקרופון קרוב. חדר שקט, בלי מזגן ומאוורר.");
+ out.sound.push(R.some(x=>x.role==="music")?"המוזיקה תהיה מתחת לדיבור — מדברים בקצב רגיל, בלי לחכות למוזיקה.":"אין עדיין מוזיקה בספר — מצלמים 5 שניות של שקט בחדר לניקוי רעשים.");
+ out.broll.push(`3–5 צילומי אווירה של 4 שניות כל אחד שקשורים ל${s.topic||"נושא"}: ידיים, ספרים, פרטים מהמקום.`);
+ if(has("alt")||has("main"))out.broll.push("לכל סרטון: שוט רחב אחד של המקום ושוט קרוב אחד של הידיים, לחיתוכים.");
+ for(const r of s.rules||[])out.frame.push("כלל הסדרה: "+r);return out}
+function bookHtml(s){const R=SB(s),main=byRole(s,"main")[0],alts=byRole(s,"alt").slice(0,4),fx=byRole(s,"open","behind","fx"),mus=byRole(s,"music"),cap=byRole(s,"captions"),thumb=byRole(s,"thumb"),ins=byRole(s,"inspo");const V=s.versions[s.versions.length-1];const miss=missing(s);const repo=CFG.repo||"";
+ let no=0;const sec=(h,note,body)=>`<section class="bsec"><h3>${++no}. ${h}</h3>${note?`<p class="note">${note}</p>`:""}${body}</section>`;
+ const g=list=>list.length?`<div class="bgrid">${list.join("")}</div>`:`<p class="note">עוד אין כאן כלום. <button class="btn sm" data-reopen="${esc(s.slug)}" style="background:var(--soft)">פתח את העגלה והוסף</button></p>`;
+ return `<div class="book"><a href="#series" class="note" style="text-decoration:none">→ כל הסדרות</a>
+ <div class="bkh"><div><span class="ver">ספר סדרה · ${V?`גרסה ${V.v} · ${new Date(V.date).toLocaleDateString("he-IL")}`:"טיוטה"}${s.status==="editing"?" · יש שינויים שלא נסגרו":""}</span><h2>${esc(s.name)}</h2><div class="facts">${s.speaker?`<span>דובר: ${esc(s.speaker)}</span>`:""}${s.topic?`<span>נושא: ${esc(s.topic)}</span>`:""}<span>אורך: ${esc(s.len)} שניות</span><span>פורמט: ${esc(s.fmt)}</span><span>${R.length} רפרנסים</span></div>
+ ${miss.length?`<p class="missl">${miss.join(" · ")}</p>`:""}
+ <div class="dact"><a class="btn pri" href="#shoot-${esc(s.slug)}">דף צילום לטלפון</a><button class="btn" data-reopen="${esc(s.slug)}">${st.series.active===s.slug?"חזרה לעגלה":"פתח מחדש לעריכה"}</button><button class="btn" data-epprompt="${esc(s.slug)}">פרק חדש — העתק לקלוד קוד</button></div>
+ <div class="dact"><button class="btn" data-savebook="${esc(s.slug)}">${repo?"שמור לריפו":"העתק JSON לשמירה"}</button><button class="btn" data-dlbook="${esc(s.slug)}">הורד series-book.json</button><button class="btn" data-sedit="${esc(s.slug)}">ערוך פרטים</button><button class="btn" data-sdel="${esc(s.slug)}">מחק</button></div></div>
+ <div class="collage">${R.map(x=>tileHtml(x)).join("")}</div></div>
+ ${sec("זהות","מי מדבר, על מה, ולמי. הקצב והאורך של כל פרק.",`<p>${esc(s.speaker||"הדובר")} מדבר על ${esc(s.topic||"נושא הסדרה")}. כל פרק ${esc(s.len)} שניות, ${esc(s.fmt)}.</p>`)}
+ ${sec("סגנון עריכה","הסגנון הראשי, ועוד 2–4 חלופות לפרקים שצריכים גיוון.",g([...(main?[bookCard(main,'<span class="when">ראשי</span>')]:[]),...alts.map(x=>bookCard(x,'<span class="when">חלופה</span>'))]))}
+ ${sec("אפקטים וסקילים","כל אפקט ומתי הוא נכנס לסרטון.",g(fx.map(x=>bookCard(x,`<span class="when">${esc(RN[x.role])} · ${esc(WHEN[x.role]||"")}</span>`))))}
+ ${sec("מוזיקה","3–5 אפשרויות. שיר מוגן מסומן — ברירת המחדל היא מוזיקה מקורית מ-Eleven Music בסגנון שלו.",g(mus.map(x=>bookCard(x,`<span class="when">${x.music==="eleven"?"מוזיקה מקורית בסגנון הזה":x.protectedOk?"⚠ שיר מוגן — אושר שימוש":x.it.rights==="free"?"חופשי":"מוגן"}</span>`)))+(mus.length&&mus.length<3?`<p class="note">כדאי להוסיף עוד ${3-mus.length} אפשרויות.</p>`:""))}
+ ${sec("הוק ופתיח","מה קורה ב-3 השניות הראשונות.",g(byRole(s,"open").map(x=>bookCard(x,'<span class="when">0–3 שניות</span>'))))}
+ ${sec("כתוביות","תמיד מימין לשמאל, בשליש התחתון, אף פעם לא על הפנים.",g(cap.map(x=>bookCard(x))))}
+ ${thumb.length||ins.length?sec("תמבנייל והשראה","",g([...thumb,...ins].map(x=>bookCard(x,`<span class="when">${esc(RN[x.role])}</span>`)))):""}
+ ${sec("כללי הסדרה","כללים קבועים לכל פרק. הם נכנסים גם לדף הצילום.",`<ul class="rules">${["כתוביות בעברית מימין לשמאל, אף פעם לא על הפנים.","לא מפרסמים בשבת.",...(s.rules||[]).map((r,i)=>`${esc(r)} <button data-rdel="${i}" data-s="${esc(s.slug)}">הסר</button>`)].map(r=>`<li>${r}</li>`).join("")}</ul><form class="inl" data-raddf="${esc(s.slug)}"><input name="r" maxlength="160" placeholder="כלל חדש, למשל: הדובר תמיד בצד ימין" style="flex:1;min-width:220px"><button class="btn">הוסף כלל</button></form>`)}
+ ${sec("יומן פרקים","לכל פרק בוחרים רפרנס ומוזיקה מהספר, או \"אוטומטי\".",`${(s.episodes||[]).length?`<table class="eps"><thead><tr><th>#</th><th>תאריך</th><th>נושא</th><th>רפרנס</th><th>מוזיקה</th></tr></thead><tbody>${s.episodes.map(e=>{const rf=byId(e.ref),mu=byId(e.music);return `<tr><td>${e.n}</td><td>${esc(e.date)}</td><td>${esc(e.title)}</td><td>${rf?esc(rf.t):"אוטומטי"}</td><td>${mu?esc(mu.t)+(e.protectedUse?' <span class="rb">⚠ מוגן — אושר</span>':e.eleven?' <span class="rb free">מקורי בסגנון</span>':""):"אוטומטי"}</td></tr>`}).join("")}</tbody></table>`:'<p class="note">עוד אין פרקים.</p>'}
+ <form class="inl" data-epf="${esc(s.slug)}"><label>נושא הפרק<input name="title" required maxlength="100" style="min-width:200px"></label><label>רפרנס<select name="ref"><option value="">אוטומטי</option>${[main,...alts].filter(Boolean).map(x=>`<option value="${esc(x.id)}">${esc(x.it.t.slice(0,40))}</option>`).join("")}</select></label><label>מוזיקה<select name="music"><option value="">אוטומטי</option>${mus.map(x=>`<option value="${esc(x.id)}">${esc(x.it.t.slice(0,40))}${x.protectedOk?" (מוגן)":x.music==="eleven"?" (מקורי)":""}</option>`).join("")}</select></label><button class="btn pri">הוסף פרק</button></form>`)}
+ </div>`}
+function shootHtml(s){const R=shootRules(s),main=byRole(s,"main")[0]||SB(s).find(x=>x.it.real||x.it.demo);const ex=main?`<div class="ex">${media(main.it)}<p class="note" style="margin:4px 0 0">פריים לדוגמה: ${esc(main.it.t)}</p></div>`:"";
+ const behind=byRole(s,"behind")[0],cap=byRole(s,"captions")[0],open=byRole(s,"open")[0];const exOf=x=>x?`<div class="ex">${media(x.it)}<p class="note" style="margin:4px 0 0">${esc(x.it.t)}</p></div>`:"";
+ const L=(h,arr,e)=>`<h3>${h}</h3><ul>${arr.map((t,i)=>`<li><input type="checkbox" aria-label="בוצע"><span>${esc(t)}</span></li>`).join("")}</ul>${e||""}`;
+ return `<div class="shoot"><a href="#series-${esc(s.slug)}" class="note" style="text-decoration:none">→ ספר הסדרה</a><h2>דף צילום · ${esc(s.name)}</h2><p class="note">${esc([s.speaker,s.len+" שניות",s.fmt].filter(Boolean).join(" · "))}</p>
+ ${L("מסגור",R.frame,ex+exOf(open))}${L("רקע ותאורה",R.light,exOf(behind))}${L("סאונד",R.sound)}${L("בי-רול",R.broll,exOf(cap))}
+ <div class="dact"><button class="btn" data-shootai="${esc(s.slug)}">שפר את ההנחיות עם קלוד</button></div></div>`}
+function bookJson(s){return{schema:"hamadaf.series-book/1",slug:s.slug,name:s.name,speaker:s.speaker,topic:s.topic,len:s.len,fmt:s.fmt,status:s.status,created:s.created,updated:s.updated,rules:s.rules||[],episodes:s.episodes||[],items:s.items,versions:s.versions}}
+function bookPrompt(s,ep){const R=SB(s);return `ערוך פרק חדש בסדרה "${s.name}" לפי ספר הסדרה (data/series/${s.slug}.json בריפו hamadaf${s.remote?"":" — אם עוד לא שם, הנה המלא למטה"}).
+${ep?`נושא הפרק: ${ep.title}\n`:""}דובר: ${s.speaker||"—"} · נושא הסדרה: ${s.topic||"—"} · אורך ${s.len} שניות · ${s.fmt}
+
+${R.map((x,i)=>block(x.it,i+1,x.note).replace(/- סוג: (.*) — תפקיד בסרטון: .*/,`- סוג: $1 — תפקיד בסדרה: ${RN[x.role]}${x.protectedOk?" (שיר מוגן — אושר שימוש, לשימוש לא מסחרי)":x.music==="eleven"?" (ליצור מוזיקה מקורית בסגנון הזה ב-Eleven Music, בלי שם האמן)":""}`)).join("\n\n")}
+
+כללים:
+- כתוביות בעברית מימין לשמאל, אף פעם לא על הפנים.
+- לא מפרסמים בשבת.
+${(s.rules||[]).map(r=>"- "+r).join("\n")}
+- אחרי רינדור: /render-check.
+- אם הבחירה היא "אוטומטי" — בחר את הרפרנס והמוזיקה מהספר לפי הנושא.
+- הפלט נשמר ב-OneDrive: 00_להעלאה/${s.name}/<תאריך>/ ועובר ל-02_לאישור.`}
+function saveBook(s){const j=bookJson(s),body="```json\n"+JSON.stringify(j)+"\n```",repo=CFG.repo;
+ if(!repo){copy(JSON.stringify(j,null,1));return}const u=`https://github.com/${repo}/issues/new?title=${encodeURIComponent("ספר סדרה: "+s.name)}&body=${encodeURIComponent(body)}`;
+ if(u.length<7500){open(u,"_blank","noopener");toast("נפתח issue ב-GitHub — לחץ Submit")}else{copy(body,()=>{open(`https://github.com/${repo}/issues/new?title=${encodeURIComponent("ספר סדרה: "+s.name)}`,"_blank","noopener");toast("הספר ארוך — ה-JSON הועתק, הדבק אותו בגוף ה-issue")})}}
+
 /* ---------- utils + events ---------- */
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast("הועתק — הדבק בקלוד קוד");ok&&ok()}catch(e){const t=$("#manualT");t.value=text;$("#manual").classList.add("on");t.focus();t.select();try{if(document.execCommand("copy")){toast("הועתק");ok&&ok()}}catch(_){}}}
 let tm;function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("on"),1900)}
-document.addEventListener("click",e=>{const t=e.target.closest("button,[data-open]");if(!t)return;const d=t.dataset;
- if(d.open)drawer(d.open);else if(d.like)rate(d.like,1);else if(d.nope)rate(d.nope,-1);else if(d.cart)toggleCart(d.cart);
+document.addEventListener("click",e=>{if(e.target.closest("#dlg"))return;const t=e.target.closest("button,[data-open]");if(!t||t.closest(".tile"))return;const d=t.dataset;const sr=k=>st.series.list[k];
+ if(d.open)drawer(d.open);else if(d.sadd)rolePick(d.sadd);else if(d.play)playSong(d.play,t);else if(d.usesong)useSong(d.usesong);else if(d.eleven)elevenDlg(d.eleven);
+ else if(d.regen){const it=byId(d.regen);if(it)copy(regenPrompt([it]))}else if(t.id==="regenAll")copy(regenPrompt(A().filter(x=>!hasVis(x)&&vOf(x.id)!==-1)));
+ else if(d.skillcmd){const k=byId(d.skillcmd);if(k)copy(`/${k.skill}`)}
+ else if(t.id==="newSer"){if(S()){$("#scart").classList.remove("min");renderCart()}else seriesForm()}else if(t.id==="newSer2")seriesForm();
+ else if(t.id==="scMin"){$("#scart").classList.toggle("min");t.textContent=$("#scart").classList.contains("min")?"▴":"▾"}
+ else if(t.id==="scX"){st.series.active=null;save();toast("יצאת ממצב קנייה — העגלה שמורה בסדרות");render()}
+ else if(t.id==="scClose")closeSeries();else if(t.id==="scEdit")seriesForm(st.series.active);
+ else if(d.reopen){st.series.active=d.reopen;save();toast("העגלה פתוחה — שינויים ייסגרו לגרסה חדשה");location.hash="#foryou"}
+ else if(d.sedit)seriesForm(d.sedit);
+ else if(d.sdel){const s=sr(d.sdel);if(s)dlg(`<h3>למחוק את "${esc(s.name)}"?</h3><p>הסדרה תימחק מהדפדפן הזה${s.remote?" (העותק בריפו נשאר)":""}.</p><div class="dact"><button class="btn" data-act="x">ביטול</button><button class="btn pri" data-act="ok">מחק</button></div>`,{ok:()=>{delete st.series.list[d.sdel];if(st.series.active===d.sdel)st.series.active=null;save();location.hash="#series"}})}
+ else if(d.savebook){const s=sr(d.savebook);if(s)saveBook(s)}
+ else if(d.dlbook){const s=sr(d.dlbook);if(s){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(bookJson(s),null,1)],{type:"application/json"}));a.download="series-book.json";a.click()}}
+ else if(d.epprompt){const s=sr(d.epprompt);if(s)copy(bookPrompt(s))}
+ else if(d.shootai){const s=sr(d.shootai);if(s){const r=shootRules(s);copy(`שפר את דף הצילום של הסדרה "${s.name}" (דובר: ${s.speaker||"—"}, ${s.fmt}). אלה ההנחיות שנבנו אוטומטית מהרפרנסים בספר:
+
+${Object.entries(r).map(([k,v])=>k+":\n"+v.map(x=>"- "+x).join("\n")).join("\n\n")}
+
+הרפרנסים:
+${SB(s).map(x=>`- ${RN[x.role]}: ${x.it.t}${x.it.url?" "+x.it.url:""}`).join("\n")}
+
+החזר רשימה מתוקנת: מסגור, רקע ותאורה, סאונד, בי-רול — משפט אחד לכל הנחיה, מעשי, לצילום בטלפון.`)}}
+ else if(d.rdel!==undefined){const s=sr(d.s);if(s){s.rules.splice(Number(d.rdel),1);s.updated=new Date().toISOString();save();render()}}else if(d.like)rate(d.like,1);else if(d.nope)rate(d.nope,-1);else if(d.cart)toggleCart(d.cart);
  else if(d.del){delete st.s[d.del];st.cart=st.cart.filter(c=>c.id!==d.del);save();closeDr();render()}
  else if(d.snd!==undefined){const m=t.closest(".med"),f=m&&m.querySelector("iframe");if(f&&f.contentWindow){const on=m.dataset.snd==="1";tt(f.contentWindow,on?"mute":"unMute");tt(f.contentWindow,"play");m.dataset.snd=on?"":"1";t.style.background=on?"":"var(--rec)"}}
  else if(d.f!==undefined){filt=d.f;render()}else if(d.src!==undefined){src=d.src;render()}
@@ -354,11 +640,15 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-ope
  else if(d.catcart){for(const x of A())if((x.cats||[]).includes(d.catcart)&&vOf(x.id)!==-1&&!inCart(x.id))st.cart.push({id:x.id,note:""});save();location.hash="#checkout"}
  else if(d.catmore){const c=CATS.find(c=>c.slug===d.catmore);if(c)copy(catPrompt(c.name,(c.brief||"")+"\n(הקטגוריה כבר קיימת — הוסף לה עוד 10–15 רפרנסים חדשים)"))}});
 $("#ov").onclick=closeDr;
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDr();$("#manual").classList.remove("on")}});
+document.addEventListener("submit",e=>{const f=e.target,F=Object.fromEntries(new FormData(f));
+ if(f.dataset.raddf){e.preventDefault();const s=st.series.list[f.dataset.raddf],r=String(F.r||"").trim().slice(0,160);if(s&&r){(s.rules||=[]).push(r);s.updated=new Date().toISOString();save();render()}}
+ else if(f.dataset.epf){e.preventDefault();const s=st.series.list[f.dataset.epf],t=String(F.title||"").trim().slice(0,100);if(!s||!t)return;const it=s.items.find(x=>x.id===F.music);const ep={n:(s.episodes||[]).length+1,date:ymd(new Date()),title:t,ref:F.ref||"",music:F.music||"",...(it?.protectedOk?{protectedUse:true}:{}),...(it?.music==="eleven"?{eleven:true}:{})};(s.episodes||=[]).push(ep);s.updated=new Date().toISOString();save();render();copy(bookPrompt(s,ep))}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList?.contains("tile"))e.target.click();if(e.key==="Escape"){closeDr();$("#manual").classList.remove("on")}});
 let qt;$("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{qtext=e.target.value.trim();render()},180)});
-function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("r-")&&byId(h.slice(2))){if(!$("#main").children.length)render();drawer(h.slice(2));return}if(openId)closeDr();view=["foryou","all","liked","add","checkout","cats"].includes(h)||h.startsWith("cat-")?h:"foryou";render();scrollTo({top:0})}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("r-")&&byId(h.slice(2))){if(!$("#main").children.length)render();drawer(h.slice(2));return}if(openId)closeDr();view=["foryou","all","liked","add","checkout","cats","series"].includes(h)||/^(cat|series|shoot)-/.test(h)?h:"foryou";render();scrollTo({top:0})}
 addEventListener("hashchange",route);
 (async()=>{$("#main").innerHTML='<div class="empty">טוען את המדף…</div>';try{const g=p=>fetch(p,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(p);return r.json()});const [refs,cats,cfg]=await Promise.all([g("data/refs.json"),g("data/categories.json").catch(()=>[]),g("data/config.json").catch(()=>({}))]);
+ try{const ix=await g("data/series/index.json");for(const e of Array.isArray(ix)?ix:[]){if(!/^s-[a-z0-9]+$/.test(e.slug||""))continue;const loc=st.series.list[e.slug];if(loc&&(loc.updated||"")>=(e.updated||""))continue;try{const b=await g(`data/series/${e.slug}.json`);if(b&&b.slug===e.slug)st.series.list[e.slug]={...b,remote:1,items:b.items||[],versions:b.versions||[],episodes:b.episodes||[],rules:b.rules||[]}}catch(_){}}save()}catch(_){}
  REAL=refs.filter(r=>r.real);SEED=refs.filter(r=>!r.real);CATS=Array.isArray(cats)?cats:[];CFG=cfg||{};fixed=new Set(refs.map(r=>r.id));dirty();route()}catch(e){$("#main").innerHTML='<div class="empty">לא הצלחתי לטעון את הנתונים. אם פתחת את הקובץ ישירות מהמחשב — צריך לפתוח אותו דרך האתר.</div>'}})();
 }
 </script>
